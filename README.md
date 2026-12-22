@@ -154,6 +154,60 @@ https://physionet.org/content/mimiciv/3.1/
 MIMIC-IV-Note:
 https://physionet.org/content/mimic-iv-note/2.2/
 
+
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/ashka-pandya/clinical-nlp-benchmark.git
+cd clinical-nlp-benchmark
+pip install -r requirements.txt
+```
+
+Install the spaCy language model:
+
+```bash
+python -m spacy download en_core_web_sm
+```
+
+Install the biomedical model used in the original experiment:
+
+```bash
+pip install https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_core_sci_sm-0.5.4.tar.gz
+```
+
+### Required Clinical Data
+
+Authorized users must obtain the following files independently:
+
+| Dataset | Required File |
+|---|---|
+| MIMIC-IV-Note | discharge.csv.gz |
+| MIMIC-IV | diagnoses_icd.csv.gz |
+| MIMIC-IV | d_icd_diagnoses.csv.gz |
+| MIMIC-IV | admissions.csv.gz |
+
+### Execution Workflow
+
+1. Open `clinical_nlp_benchmark.ipynb` in Google Colab.
+2. Configure the private clinical data directory.
+3. Initialize the NLP frameworks and pretrained models.
+4. Construct the balanced clinical note cohort.
+5. Execute the entity extraction and context analysis pipelines.
+6. Generate Word2Vec and BioClinicalBERT representations.
+7. Perform dimensionality reduction and comparative analysis.
+
+### Reproducibility Note
+
+The original experiment used a Google Colab environment.
+The notebook retains the experimental model configuration workaround used for scispaCy.
+
+Results reported in this repository reflect the original academic experiment. Notebook outputs have been removed for public distribution.
+
+No restricted datasets or patient-derived artifacts are included.
+
+
 ## Disclaimer
 
 This project is intended for academic research and educational purposes. It is not a validated clinical information extraction or decision-support system.
