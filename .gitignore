@@ -221,3 +221,42 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Credentials
+.env
+.env.*
+credentials.json
+service-account.json
+
+# Restricted clinical datasets
+data/
+processed/
+*.csv
+*.csv.gz
+*.parquet
+*.feather
+*.jsonl
+
+# Patient-derived artifacts
+*.pkl
+*.pickle
+*.npy
+*.npz
+
+# Trained embedding models
+*.model
+*.model.*
+*.joblib
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Generated experimental outputs
+results/
+outputs/
+figures/
+
+# Jupyter and system files
+.ipynb_checkpoints/
+.DS_Store
